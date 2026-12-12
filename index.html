@@ -203,15 +203,53 @@
 
           <a class="work-card" href="tools.html">
             <div class="art art-mivl">
-              <svg class="motif" viewBox="0 0 400 300" aria-hidden="true">
-                <g stroke="#fff" stroke-width="1.2" fill="none" opacity=".8">
-                  <path d="M60 80 160 140 260 70 340 150M160 140 200 230 300 220 340 150M60 80 90 210 200 230"/>
+              <svg class="sketch" viewBox="0 0 400 300" role="img" aria-label="MIVL scores every memory write from users, documents and other agents before it is committed to the agent's memory">
+                <defs>
+                  <filter id="rough-mivl"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+                  <marker id="ah-mivl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#1c1b19" stroke-width="1.6" stroke-linecap="round"/></marker>
+                  <marker id="ahr-mivl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#d92d20" stroke-width="1.6" stroke-linecap="round"/></marker>
+                </defs>
+                <!-- pill tags -->
+                <g font-family="Inter, sans-serif" font-size="8.5" font-weight="600">
+                  <rect x="20" y="16" width="84" height="17" rx="8.5" fill="#ede9fe"/><text x="62" y="27.5" text-anchor="middle" fill="#6d28d9">AGENT MEMORY</text>
+                  <rect x="110" y="16" width="78" height="17" rx="8.5" fill="#dcfce7"/><text x="149" y="27.5" text-anchor="middle" fill="#15803d">OPEN SOURCE</text>
                 </g>
-                <g fill="#fff"><circle cx="60" cy="80" r="5"/><circle cx="160" cy="140" r="6"/><circle cx="260" cy="70" r="5"/><circle cx="340" cy="150" r="5"/><circle cx="200" cy="230" r="5"/><circle cx="300" cy="220" r="5"/><circle cx="90" cy="210" r="4"/></g>
-                <circle cx="260" cy="70" r="13" fill="none" stroke="#f6d36b" stroke-width="2"/>
+                <!-- two-tone headline -->
+                <g font-family="Inter, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.6">
+                  <text x="20" y="64" fill="#a3a29d">Poisoned memory?</text>
+                  <text x="20" y="93" fill="#1c1b19">Catch it at <tspan fill="#d92d20">write time.</tspan></text>
+                </g>
+                <!-- sketch: sources -> MIVL -> memory store -->
+                <g filter="url(#rough-mivl)" fill="none" stroke="#1c1b19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="20" y="118" width="56" height="22" rx="5"/>
+                  <rect x="20" y="148" width="56" height="22" rx="5"/>
+                  <rect x="20" y="178" width="56" height="22" rx="5"/>
+                  <path d="M80 129 C100 132 108 144 120 152" marker-end="url(#ah-mivl)"/>
+                  <path d="M80 159 C96 159 104 159 120 159" marker-end="url(#ah-mivl)"/>
+                  <path d="M80 189 C100 186 108 174 120 166" marker-end="url(#ah-mivl)"/>
+                  <rect x="126" y="132" width="84" height="54" rx="9" fill="#ede9fe"/>
+                  <path d="M216 159 C240 159 256 159 282 159" marker-end="url(#ah-mivl)"/>
+                  <path d="M296 136 L296 182 C296 190 366 190 366 182 L366 136"/>
+                  <ellipse cx="331" cy="136" rx="35" ry="8"/>
+                </g>
+                <g font-family="JetBrains Mono, monospace" font-size="9" fill="#1c1b19" text-anchor="middle">
+                  <text x="48" y="132">user</text>
+                  <text x="48" y="162">doc</text>
+                  <text x="48" y="192">agent</text>
+                  <text x="168" y="176" fill="#6f6e69">5 signals</text>
+                </g>
+                <g font-family="Inter, sans-serif" font-weight="800" text-anchor="middle" fill="#1c1b19">
+                  <text x="168" y="161" font-size="13">MIVL</text>
+                  <text x="331" y="168" font-size="10">memory</text>
+                </g>
+                <g font-family="Caveat, cursive" font-weight="700">
+                  <text x="226" y="151" font-size="14" fill="#15803d">commit</text>
+                  <text x="218" y="205" font-size="13.5" fill="#d92d20">block · quarantine · rollback</text>
+                  <text x="20" y="258" font-size="19" fill="#d92d20">F1 0.88 · AUROC 0.90 · FPR 3%</text>
+                  <text x="20" y="280" font-size="15" fill="#d92d20">5/5 Gemini memory attacks caught</text>
+                </g>
+                <path filter="url(#rough-mivl)" d="M58 240 C62 220 92 206 128 192" fill="none" stroke="#d92d20" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahr-mivl)"/>
               </svg>
-              <span class="badge"><svg class="icon"><use href="#i-code"/></svg></span>
-              <span class="metric">F1 0.88 · AUROC 0.90 · FPR 3%</span>
             </div>
             <h3>MIVL — Memory Integrity Verification Layer</h3>
             <p class="mono">Tool · GitHub</p>
