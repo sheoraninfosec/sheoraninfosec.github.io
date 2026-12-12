@@ -150,6 +150,10 @@ section + section { border-top: 1px solid var(--line); }
 .tile.ghost { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .t1 { background: #2f3b52; } .t2 { background: #4d6b4a; } .t3 { background: #b4532f; }
 .t4 { background: #26282b; } .t5 { background: #6a5a8c; }
+.tile .icon { width: 18px; height: 18px; }
+.s-gh { background: #24292f; } .s-li { background: #0a66c2; } .s-yt { background: #ff0000; }
+.s-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.s-h1 { background: #494649; } .s-lt { background: #43e55e; color: #0b0b0b; } .s-ad { background: #6a5a8c; }
 
 .corner-chip { position: absolute; left: 14px; bottom: 14px; z-index: 1; }
 
