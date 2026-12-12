@@ -214,10 +214,11 @@ section + section { border-top: 1px solid var(--line); }
   text-align: left; white-space: pre; overflow: hidden; opacity: .75;
 }
 .art pre ~ .badge { left: auto; top: 14px; right: 14px; transform: none; } /* keep badge off the code text */
-.art-pidl { background: radial-gradient(120% 90% at 80% 10%, #3b4f7a 0%, #141b2b 55%, #0b0f18 100%); color: #9fb6e6; }
+.art-pidl { background: #fff; }
 .art-mivl { background: radial-gradient(120% 100% at 20% 0%, #a9c48b 0%, #5d7d4c 45%, #2f4428 100%); }
 .art-meta { background: radial-gradient(110% 100% at 75% 20%, #f2b07f 0%, #d06a3d 50%, #7a3218 100%); }
 .art-rtt  { background: linear-gradient(160deg, #2b2d31 0%, #121315 100%); color: #8fd39a; }
+.art svg.sketch { position: absolute; inset: 0; width: 100%; height: 100%; }
 .art svg.motif { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
 
 /* ---------- experience ---------- */
