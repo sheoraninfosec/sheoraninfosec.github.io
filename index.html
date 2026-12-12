@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jigesh Sheoran — AI Security Engineer</title>
+  <meta name="description" content="Jigesh Sheoran (Sheoran Infosec) — AI security engineer: LLM red teaming, prompt injection defense, adversarial ML. Bug bounty on HackerOne and Intigriti.">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4V9.75Z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-h1" viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="currentColor">h1</text></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></g></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3 5 6v6c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6l-7-3Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h8l4 4v14H6V3Zm8 0v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m8 8-4 4 4 4M16 8l4 4-4 4"/></symbol>
+</svg>
+
+<div class="sheet">
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Home">S</a>
+      <a href="research.html">Research</a>
+      <a href="tools.html">Tools</a>
+      <a href="certifications.html">Learning</a>
+      <a href="blog.html">Blog</a>
+      <span class="sep hide-sm"></span>
+      <span class="clock hide-sm"><span class="dot-live"></span><span data-clock>DEL --:--</span></span>
+      <button type="button" data-theme-toggle aria-label="Toggle dark mode"><svg class="icon"><use href="#i-sun"/></svg></button>
+      <a class="say-hi" href="https://www.linkedin.com/in/sheoraninfosec/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Say hi</a>
+    </nav>
+
+    <div class="avatar"><img src="assets/images/profile-bw.png" alt="Jigesh Sheoran"></div>
+    <div class="id-row">
+      <span class="chip">Jigesh Sheoran</span>
+      <span class="chip">📍 New Delhi, IN</span>
+    </div>
+    <h1>AI security engineer,<br><span class="accent">breaking models to defend them.</span></h1>
+    <p class="tags"><span>LLM red teaming</span><span>Prompt injection</span><span>Adversarial ML</span><span>Bug bounty</span></p>
+
+    <p class="mono work-label">Selected work</p>
+    <div class="tiles">
+      <a class="tile t1" href="#work" data-tip="PIDL — prompt injection detection">PI</a>
+      <a class="tile t2" href="#work" data-tip="MIVL — agent memory integrity">MV</a>
+      <a class="tile t3" href="#work" data-tip="Metadata leakage study">MD</a>
+      <a class="tile t4" href="#work" data-tip="Red Teaming Toolkit">RT</a>
+      <a class="tile t5" href="blog.html" data-tip="Adversarial Daily">AD</a>
+      <a class="tile ghost" href="https://www.linkedin.com/in/sheoraninfosec/" target="_blank" rel="noopener" data-tip="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+    </div>
+
+    <span class="chip corner-chip"><span class="dot-live"></span>Open to work · India &amp; overseas</span>
+  </header>
+
+  <main>
+    <!-- ===================== (01) ABOUT ===================== -->
+    <section id="about">
+      <div class="wrap reveal">
+        <p class="mono eyebrow">(01) · About</p>
+        <h2 class="h2">I break AI systems to learn how they fail <span class="muted">— then build the layer that stops it.</span></h2>
+
+        <figure class="desk">
+          <img src="assets/images/hero-desk-setup.jpg" alt="Jigesh working at a multi-monitor desk">
+          <figcaption class="chip">Offensive security → AI security</figcaption>
+        </figure>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="ic"><svg class="icon"><use href="#i-target"/></svg></div>
+            <h3>Break</h3>
+            <p>Red teaming LLMs, agents and ML pipelines: injection, jailbreaks, poisoning.</p>
+          </div>
+          <div class="pillar">
+            <div class="ic"><svg class="icon"><use href="#i-gauge"/></svg></div>
+            <h3>Measure</h3>
+            <p>Every defense gets numbers: detection rate, false positives, AUROC.</p>
+          </div>
+          <div class="pillar">
+            <div class="ic hot"><svg class="icon"><use href="#i-shield"/></svg></div>
+            <h3>Defend</h3>
+            <p>Detection layers that sit between users and the model.</p>
+          </div>
+        </div>
+
+        <div class="toolkit">
+          <p class="mono">Daily toolkit</p>
+          <div class="row">
+            <span class="chip">PyTorch</span><span class="chip">Hugging Face</span><span class="chip">LangChain</span>
+            <span class="chip">garak</span><span class="chip">PyRIT</span><span class="chip">promptfoo</span>
+            <span class="chip">Burp Suite</span><span class="chip">Nuclei</span><span class="chip">Metasploit</span><span class="chip">Kali</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== (02) SKILLS ===================== -->
+    <section id="skills">
+      <div class="wrap reveal">
+        <p class="mono eyebrow">(02) · Skills</p>
+        <h2 class="h2">What I work on, <span class="muted">grouped by lane.</span></h2>
+
+        <div class="skills">
+          <div class="skill-group">
+            <h3>AI / LLM security</h3><span class="mono">Core lane</span>
+            <ul><li>Prompt injection</li><li>Jailbreaking</li><li>Adversarial prompting</li><li>LLM red teaming</li><li>LLM evaluation</li><li>Trust boundary analysis</li><li>MCP attack surface enumeration</li><li>RAG corpus poisoning</li><li>RLHF poisoning</li><li>Instruction-tuning backdoors</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Adversarial ML</h3><span class="mono">Models under attack</span>
+            <ul><li>FGSM</li><li>PGD</li><li>Carlini-Wagner</li><li>Evasion attacks</li><li>Poisoning attacks</li><li>Model inversion</li><li>Membership inference</li><li>Robustness evaluation</li><li>Robot perception security</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Offensive &amp; web security</h3><span class="mono">Bug bounty roots</span>
+            <ul><li>OWASP Top 10</li><li>IDOR</li><li>SSRF</li><li>XSS</li><li>SQLi</li><li>SSTI</li><li>JWT misconfig</li><li>Auth bypass</li><li>Business logic flaws</li><li>CVSS scoring</li><li>Vulnerability assessment</li><li>Penetration testing</li><li>SIEM</li><li>Incident response</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Frameworks &amp; tools</h3><span class="mono">Hands on keyboard</span>
+            <ul><li>Python</li><li>NumPy</li><li>Pandas</li><li>PyTorch</li><li>HF Transformers</li><li>Scikit-learn</li><li>LangChain</li><li>garak</li><li>PyRIT</li><li>promptfoo</li><li>Burp Suite</li><li>Nmap</li><li>Metasploit</li><li>Subfinder</li><li>httpx</li><li>Nuclei</li><li>Waybackurls</li><li>Splunk</li><li>Kali Linux</li></ul>
+          </div>
+          <div class="skill-group wide">
+            <h3>Research &amp; writing</h3><span class="mono">Getting it on the record</span>
+            <ul><li>SSRN preprints</li><li>Patent drafting</li><li>Google Scholar</li><li>Academic publishing pipeline</li></ul>
+          </div>
+        </div>
+        <p class="note">Hands-on write-ups for each skill are on the way.</p>
+      </div>
+    </section>
+
+    <!-- ===================== (03) SELECTED WORK ===================== -->
+    <section id="work">
+      <div class="wrap reveal" style="max-width:860px">
+        <p class="mono eyebrow">(03) · Selected work</p>
+        <h2 class="h2">Selected work</h2>
+        <p class="mono" style="margin-top:8px">Research · Tools</p>
+
+        <div class="work-grid">
+          <a class="work-card" href="research.html">
+            <div class="art art-pidl">
+<pre>&gt; input: "ignore previous instructions and…"
+  signal.semantic      0.91
+  signal.structural    0.78
+  signal.intent        0.94
+  ─────────────────────────────
+  risk_score           0.93  → BLOCK
+&gt; input: "summarise this invoice"
+  risk_score           0.04  → PASS</pre>
+              <span class="badge"><svg class="icon"><use href="#i-shield"/></svg></span>
+              <span class="metric">96% detection · 6% FPR</span>
+            </div>
+            <h3>PIDL — Prompt Injection Detection Layer</h3>
+            <p class="mono">Research · SSRN preprint</p>
+          </a>
+
+          <a class="work-card" href="tools.html">
+            <div class="art art-mivl">
+              <svg class="motif" viewBox="0 0 400 300" aria-hidden="true">
+                <g stroke="#fff" stroke-width="1.2" fill="none" opacity=".8">
+                  <path d="M60 80 160 140 260 70 340 150M160 140 200 230 300 220 340 150M60 80 90 210 200 230"/>
+                </g>
+                <g fill="#fff"><circle cx="60" cy="80" r="5"/><circle cx="160" cy="140" r="6"/><circle cx="260" cy="70" r="5"/><circle cx="340" cy="150" r="5"/><circle cx="200" cy="230" r="5"/><circle cx="300" cy="220" r="5"/><circle cx="90" cy="210" r="4"/></g>
+                <circle cx="260" cy="70" r="13" fill="none" stroke="#f6d36b" stroke-width="2"/>
+              </svg>
+              <span class="badge"><svg class="icon"><use href="#i-code"/></svg></span>
+              <span class="metric">F1 0.88 · AUROC 0.90 · FPR 3%</span>
+            </div>
+            <h3>MIVL — Memory Integrity Verification Layer</h3>
+            <p class="mono">Tool · GitHub</p>
+          </a>
+
+          <a class="work-card" href="research.html">
+            <div class="art art-meta">
+              <svg class="motif" viewBox="0 0 400 300" aria-hidden="true">
+                <g fill="#fff" opacity=".85">
+                  <rect x="50" y="60" width="170" height="34" rx="17"/>
+                  <rect x="180" y="110" width="170" height="34" rx="17" opacity=".7"/>
+                  <rect x="50" y="160" width="130" height="34" rx="17"/>
+                </g>
+                <g fill="none" stroke="#fff" stroke-dasharray="3 5" opacity=".9">
+                  <path d="M220 77 C300 77 330 40 360 40M350 127 C380 127 380 210 330 230M180 177 C240 177 260 240 300 250"/>
+                </g>
+                <g font-family="ui-monospace,monospace" font-size="10" fill="#fff"><text x="300" y="34">ip · time</text><text x="300" y="248">device</text><text x="290" y="226" opacity="0">.</text></g>
+              </svg>
+              <span class="badge"><svg class="icon"><use href="#i-doc"/></svg></span>
+              <span class="metric">E2EE ≠ private metadata</span>
+            </div>
+            <h3>Metadata leakage in encrypted messengers</h3>
+            <p class="mono">Research · SSRN preprint</p>
+          </a>
+
+          <a class="work-card" href="tools.html">
+            <div class="art art-rtt">
+<pre>$ ./recon.sh target.lab
+[+] hosts up ........ 4
+$ python3 persist.py --mode cron
+[+] persistence set (lab only)
+$ ./privesc-check.sh
+[!] writable service binary found
+$ python3 exfil_sim.py --dns
+[+] 12 chunks sent → 127.0.0.1</pre>
+              <span class="badge"><svg class="icon"><use href="#i-code"/></svg></span>
+              <span class="metric">Lab / educational use only</span>
+            </div>
+            <h3>Red Teaming Toolkit</h3>
+            <p class="mono">Tool · 2025 – now</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== (04) EXPERIENCE ===================== -->
+    <section id="experience">
+      <div class="wrap reveal">
+        <p class="mono eyebrow">(04) · Experience</p>
+        <h2 class="h2">Four years of breaking things, <span class="muted">responsibly.</span></h2>
+
+        <div class="exp">
+          <div class="exp-row">
+            <span class="logo">H1</span>
+            <div class="who"><b>HackerOne <span class="now">NOW</span></b><small>Independent security researcher · 12 valid reports, 9 programs</small></div>
+            <span class="when">2022 – NOW</span>
+          </div>
+          <div class="exp-row">
+            <span class="logo">In</span>
+            <div class="who"><b>Intigriti <span class="now">NOW</span></b><small>Bug bounty researcher · exploit development</small></div>
+            <span class="when">2023 – NOW</span>
+          </div>
+          <div class="exp-row">
+            <span class="logo">UP</span>
+            <div class="who"><b>UPES — M.Tech, Cyber Security</b><small>AI/LLM security, adversarial ML · thesis on prompt injection</small></div>
+            <span class="when">2025 – 2027</span>
+          </div>
+          <div class="exp-row">
+            <span class="logo">UP</span>
+            <div class="who"><b>UPES — B.Tech, Cyber Security &amp; Forensics</b><small>CSI · UPES-ACM · Runway Incubator</small></div>
+            <span class="when">2020 – 2024</span>
+          </div>
+        </div>
+        <a class="btn exp-more" href="https://www.linkedin.com/in/sheoraninfosec/" target="_blank" rel="noopener">Full résumé on LinkedIn <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== CONTACT / FOOTER ===================== -->
+  <footer class="cta">
+    <span class="chip"><span class="dot-live"></span>Open to AI security roles — India &amp; overseas</span>
+    <h2>Let's make AI <span class="accent">harder to break.</span></h2>
+    <div class="actions">
+      <a class="btn btn-dark" href="https://www.linkedin.com/in/sheoraninfosec/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>Message on LinkedIn</a>
+      <a class="btn" href="https://hackerone.com/sheoraninfosec" target="_blank" rel="noopener">HackerOne profile <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/sheoraninfosec/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+      <a href="https://github.com/sheoraninfosec" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+      <a href="https://hackerone.com/sheoraninfosec" target="_blank" rel="noopener" aria-label="HackerOne"><svg class="icon"><use href="#i-h1"/></svg></a>
+    </div>
+    <div class="foot mono">
+      <span>© <span data-year>2026</span> Jigesh Sheoran</span>
+      <span>Sheoran Infosec · Adversarial Daily</span>
+      <span>New Delhi · IST (GMT+5:30)</span>
+    </div>
+    <div class="watermark" aria-hidden="true">Sheoran</div>
+  </footer>
+
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
