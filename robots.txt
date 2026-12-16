@@ -1,0 +1,7 @@
+# Search engines and AI assistants (GPTBot, OAI-SearchBot, ChatGPT-User,
+# Google-Extended, PerplexityBot, ClaudeBot) are all welcome.
+User-agent: *
+Allow: /
+Disallow: /scripts/
+
+Sitemap: https://sheoraninfosec.github.io/sitemap.xml
