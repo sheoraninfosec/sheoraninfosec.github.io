@@ -51,7 +51,7 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "description": "A search page over 58 curated AI news and AI security sources: AI lab release feeds, AI security researchers, Hacker News, arXiv, GitHub Security Advisories and NVD CVEs for AI packages, AI tool releases and AI YouTube channels. Refreshed every 3 hours.",
         "creator": { "@id": "https://sheoraninfosec.github.io/#person" },
-        "dateModified": "2026-12-16T18:12:59.682Z"
+        "dateModified": "2026-12-16T18:31:10.913Z"
       },
       {
         "@type": "FAQPage",
@@ -116,146 +116,86 @@
       <a class="say-hi" href="https://www.linkedin.com/in/sheoraninfosec/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Say hi</a>
     </nav>
 
-    <p class="chip radar-live"><span class="dot-live"></span>Live · updated <time data-radar-updated datetime="2026-12-16T18:12:59.682Z">2026-12-16 18:12 UTC</time></p>
-    <h1>AI News Radar</h1>
-    <p class="radar-lede">AI security and AI news from 58 sources, in one search. <span class="muted">No feed, no algorithm, no doomscroll.</span></p>
-
-    <form class="radar-search" id="radar-form" role="search" action="radar.html" method="get">
-      <label class="sr-only" for="radar-q">Search AI news and AI security sources</label>
-      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-      <input type="search" id="radar-q" name="q" autocomplete="off" spellcheck="false" placeholder='Try "AI bugs" or "prompt injection"'>
-      <kbd class="hide-sm" aria-hidden="true">/</kbd>
-      <button class="btn btn-dark" type="submit">Search</button>
-    </form>
-    <div class="radar-suggest" id="radar-suggest" aria-label="Suggested searches"></div>
-
-    <dl class="radar-stats" id="radar-stats">
-      <div><dt class="mono">Last 24 hours</dt><dd data-stat="day">—</dd></div>
-      <div><dt class="mono">AI CVEs, 7 days</dt><dd data-stat="vulns">—</dd></div>
-      <div><dt class="mono">Sources live</dt><dd data-stat="sources">—</dd></div>
-      <div><dt class="mono">Items, 30 days</dt><dd data-stat="total">—</dd></div>
-    </dl>
+    <h1 class="radar-h1">AI News Radar</h1>
+    <p class="radar-lede">AI security news &amp; updates from 58 sources.</p>
+    <p class="radar-lede muted">No feed, no algorithm, no doomscroll. <span class="radar-live"><span class="dot-live"></span>Updated <time data-radar-updated datetime="2026-12-16T18:31:10.913Z">2026-12-16 18:31 UTC</time></span></p>
   </header>
 
   <main>
-    <section class="radar-app" aria-labelledby="radar-results-title">
-      <div class="radar-toolbar">
-        <div class="radar-cats" id="radar-cats" role="group" aria-label="Type"></div>
-        <div class="radar-range" id="radar-range" role="group" aria-label="Time range">
-          <button type="button" data-hours="24">24h</button>
-          <button type="button" data-hours="72">3d</button>
-          <button type="button" data-hours="168" aria-pressed="true">7d</button>
-          <button type="button" data-hours="720">30d</button>
+    <section class="brief" aria-label="AI security briefing">
+      <div class="brief-row">
+        <h2 class="brief-label">This week's top news<small class="mono">Ranked, not latest</small></h2>
+        <div class="brief-box brief-top">
+          <ol class="top-list" id="radar-top">
+        <!-- radar:top:start -->
+        <li class="top-item big"><span class="num">1</span><div class="top-card"><div class="r-line"><time datetime="2026-12-16T16:00:35.000Z">2026-12-16</time><span class="r-cat" data-cat="release">Release</span><span>Google DeepMind Blog</span><span class="r-cov">3 sources</span></div><a class="r-title" href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/" rel="noopener nofollow" target="_blank">Advancing frontier cyber defense with Gemini Titanium</a></div></li>
+        <li class="top-item big"><span class="num">2</span><div class="top-card"><div class="r-line"><time datetime="2026-12-15T18:01:30.000Z">2026-12-15</time><span class="r-cat" data-cat="release">Release</span><span>Google DeepMind Blog</span><span class="r-cov">3 sources</span></div><a class="r-title" href="https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/" rel="noopener nofollow" target="_blank">Lyria 4: Evolving music generation into co-production</a></div></li>
+        <li class="top-item"><span class="num">3</span><div class="top-card"><div class="r-line"><time datetime="2026-12-14T22:19:27.600Z">2026-12-14</time><span class="r-cat" data-cat="advisory">Advisory</span><span class="r-sev" data-sev="CRITICAL">CRITICAL</span><span>NVD CVEs (LLM, prompt injection, MCP)</span></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-151925" rel="noopener nofollow" target="_blank">CVE-2026-151925: BaaRai ARTEX before 0.7.1 contains an authorization bypass vulnerability that allows the planner agent to widen its own task scope by insert…</a></div></li>
+        <li class="top-item"><span class="num">4</span><div class="top-card"><div class="r-line"><time datetime="2026-12-16T08:18:44.000Z">2026-12-16</time><span class="r-cat" data-cat="security">Security</span><span>SecurityWeek</span><span class="r-cov">2 sources</span></div><a class="r-title" href="https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/" rel="noopener nofollow" target="_blank">Critical VMware vCenter Flaw Exploited in AI-Assisted Attack</a></div></li>
+        <li class="top-item"><span class="num">5</span><div class="top-card"><div class="r-line"><time datetime="2026-12-15T23:54:07.000Z">2026-12-15</time><span class="r-cat" data-cat="news">News</span><span>Simon Willison&#39;s Weblog</span><span class="r-cov">2 sources</span></div><a class="r-title" href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/" rel="noopener nofollow" target="_blank">Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)</a></div></li>
+        <!-- radar:top:end -->
+          </ol>
         </div>
       </div>
-      <div class="radar-meta">
-        <h2 class="mono" id="radar-results-title"><span id="radar-count">Latest AI headlines</span></h2>
-        <span class="mono" id="radar-understood"></span>
-      </div>
-
-      <div id="radar-results" class="radar-results" aria-live="polite">
-        <ol class="r-day-list">
+      <div id="radar-days">
+        <div class="brief-row">
+          <h2 class="brief-label">Last 24 hours<small class="mono">Most important first</small></h2>
+          <div class="brief-box">
+            <ol class="day-list">
         <!-- radar:latest:start -->
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="video">Video</span><span>Prompt Engineering</span><time datetime="2026-12-16T17:56:44.000Z">2026-12-16</time></div><a class="r-title" href="https://www.youtube.com/shorts/osv6ZWx_vd0" rel="noopener nofollow" target="_blank">Gemini Titanium: Google&#39;s New Cybersecurity Model</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>Ars Technica AI</span><time datetime="2026-12-16T17:49:10.000Z">2026-12-16</time></div><a class="r-title" href="https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/" rel="noopener nofollow" target="_blank">Google’s hard stance on AI search in schools just cost it $1 billion</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>Techmeme</span><time datetime="2026-12-16T17:45:01.000Z">2026-12-16</time></div><a class="r-title" href="https://www.techmeme.com/261216/p58#a261216p58" rel="noopener nofollow" target="_blank">Speaker-designee Hakeem Jeffries releases an &quot;AI Bill of Rights&quot;, laying out 10 pillars that detail Democrats&#39; plan to regulate the tech in the next Congress (Justin Papp/CNBC)</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>Techmeme</span><time datetime="2026-12-16T17:35:01.000Z">2026-12-16</time></div><a class="r-title" href="https://www.techmeme.com/261216/p57#a261216p57" rel="noopener nofollow" target="_blank">Physical Intelligence introduces π1, a robot foundation model pre-trained with robotic actions as a first-class modality alongside images, videos, and language (Physical Intelligence)</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>Techmeme</span><time datetime="2026-12-16T17:20:03.000Z">2026-12-16</time></div><a class="r-title" href="https://www.techmeme.com/261216/p56#a261216p56" rel="noopener nofollow" target="_blank">Sources: some OpenAI executives have discussed making its IPO filing public as early as late February, setting up an IPO possibly in the spring (Valida Pau/The Information)</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>The Decoder</span><time datetime="2026-12-16T17:18:58.000Z">2026-12-16</time></div><a class="r-title" href="https://the-decoder.com/ai-isnt-killing-us-jobs-yet-anthropic-says/" rel="noopener nofollow" target="_blank">AI isn&#39;t killing US jobs yet, Anthropic says</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>Techmeme</span><time datetime="2026-12-16T17:15:00.000Z">2026-12-16</time></div><a class="r-title" href="https://www.techmeme.com/261216/p55#a261216p55" rel="noopener nofollow" target="_blank">Gambit: hackers hit the DOJ as part of AI cyberattacks exploiting vulnerable Microsoft IIS servers; source: hackers stole data on law enforcement personnel (Thomas Brewster/Forbes)</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="video">Video</span><span>IBM Technology</span><time datetime="2026-12-16T17:00:27.000Z">2026-12-16</time></div><a class="r-title" href="https://www.youtube.com/shorts/Nw1gbMhA894" rel="noopener nofollow" target="_blank">AI-Powered Phishing Explained</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>Techmeme</span><time datetime="2026-12-16T16:45:01.000Z">2026-12-16</time></div><a class="r-title" href="https://www.techmeme.com/261216/p53#a261216p53" rel="noopener nofollow" target="_blank">Sources: Anthropic is in talks with lenders to raise ~$17B to buy chips from Nvidia, the first such deal out of a $500B partnership Nvidia announced in 2026 (Bloomberg)</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>Techmeme</span><time datetime="2026-12-16T16:35:00.000Z">2026-12-16</time></div><a class="r-title" href="https://www.techmeme.com/261216/p52#a261216p52" rel="noopener nofollow" target="_blank">Anthropic and Arm announce they have been co-developing the Model Hardware Standard, which gives AI agents a way to operate physical equipment safely (Shirin Ghaffary/Bloomberg)</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>The Verge AI</span><time datetime="2026-12-16T16:33:19.000Z">2026-12-16</time></div><a class="r-title" href="https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview" rel="noopener nofollow" target="_blank">OpenAI thinks AI agents need to get simpler</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>Techmeme</span><time datetime="2026-12-16T16:30:01.000Z">2026-12-16</time></div><a class="r-title" href="https://www.techmeme.com/261216/p51#a261216p51" rel="noopener nofollow" target="_blank">The FTC says Google agreed to pay $1B and let parents and schools use Search without AI Mode, marking the largest COPPA settlement to date (Jody Godoy/Reuters)</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:46.283Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146221" rel="noopener nofollow" target="_blank">CVE-2026-146221: In the Linux kernel, the following vulnerability has been resolved:
-
-tcp: do not pass a BPF reqsk to an MPTCP listener
-
-A slab-out-of-bounds…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:44.377Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146206" rel="noopener nofollow" target="_blank">CVE-2026-146206: In the Linux kernel, the following vulnerability has been resolved:
-
-net: openvswitch: make transport checksums writable
-
-OVS can still rewr…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:42.490Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146197" rel="noopener nofollow" target="_blank">CVE-2026-146197: In the Linux kernel, the following vulnerability has been resolved:
-
-hugetlbfs: fix unmapping folios from private VMAs
-
-hugetlb_unmap_file_f…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="news">News</span><span>The Decoder</span><time datetime="2026-12-16T16:19:42.000Z">2026-12-16</time></div><a class="r-title" href="https://the-decoder.com/openai-warns-ai-could-erode-human-agency-and-calls-for-slower-progress-to-preserve-understanding/" rel="noopener nofollow" target="_blank">OpenAI warns AI could erode human agency and calls for slower progress to preserve understanding</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:34.580Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146162" rel="noopener nofollow" target="_blank">CVE-2026-146162: In the Linux kernel, the following vulnerability has been resolved:
-
-mptcp: pm: don&#39;t let listeners pin their netns
-
-For a &quot;signal&quot; endpoint…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:34.100Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146158" rel="noopener nofollow" target="_blank">CVE-2026-146158: In the Linux kernel, the following vulnerability has been resolved:
-
-block: bounce user PI when writes may remap reference tags
-
-On an io_ur…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:30.497Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146132" rel="noopener nofollow" target="_blank">CVE-2026-146132: In the Linux kernel, the following vulnerability has been resolved:
-
-mac802154: free a replaced child
-
-When an associated child retransmits …</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:30.303Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146131" rel="noopener nofollow" target="_blank">CVE-2026-146131: In the Linux kernel, the following vulnerability has been resolved:
-
-mac802154: look up children by extended address
-
-The source address of …</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:25.313Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146097" rel="noopener nofollow" target="_blank">CVE-2026-146097: In the Linux kernel, the following vulnerability has been resolved:
-
-ALSA: FCP: avoid leaking uninitialized heap memory in fcp_ioctl_cmd()
-
-…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:24.820Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146093" rel="noopener nofollow" target="_blank">CVE-2026-146093: In the Linux kernel, the following vulnerability has been resolved:
-
-net/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure
-
-alloc_…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:22.357Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146075" rel="noopener nofollow" target="_blank">CVE-2026-146075: In the Linux kernel, the following vulnerability has been resolved:
-
-bpf: Use the checked TCP header length in the syncookie helpers
-
-Each c…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:22.240Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146074" rel="noopener nofollow" target="_blank">CVE-2026-146074: In the Linux kernel, the following vulnerability has been resolved:
-
-tcp: do not BUG on an unreadable urgent byte
-
-tcp_urg() checks that the…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:18.380Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146043" rel="noopener nofollow" target="_blank">CVE-2026-146043: In the Linux kernel, the following vulnerability has been resolved:
-
-tcp: drain the queues of a listen() that fails
-
-If listen() fails on a …</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:17.163Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146033" rel="noopener nofollow" target="_blank">CVE-2026-146033: In the Linux kernel, the following vulnerability has been resolved:
-
-netfilter: conntrack: skip unconfirmed entries in /proc/net/nf_conntrac…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:15.857Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146023" rel="noopener nofollow" target="_blank">CVE-2026-146023: In the Linux kernel, the following vulnerability has been resolved:
-
-ipv6: do not wait for a running gc in ip6_dst_gc()
-
-With more than net.…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:15.017Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146016" rel="noopener nofollow" target="_blank">CVE-2026-146016: In the Linux kernel, the following vulnerability has been resolved:
-
-vsock/bpf: fix zero-length, MSG_OOB and MSG_ERRQUEUE reads
-
-On a vsock …</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:14.897Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146015" rel="noopener nofollow" target="_blank">CVE-2026-146015: In the Linux kernel, the following vulnerability has been resolved:
-
-vsock/bpf: release sock lock while waiting for data in recvmsg
-
-vsock_b…</a></li>
-        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="advisory">Advisory</span><span>NVD CVEs (LLM, prompt injection, MCP)</span><time datetime="2026-12-16T16:19:14.750Z">2026-12-16</time></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146014" rel="noopener nofollow" target="_blank">CVE-2026-146014: In the Linux kernel, the following vulnerability has been resolved:
-
-mptcp: clear inet_opt in the child of an IPv6 listener
-
-With SELinux, a…</a></li>
+        <li class="day-item"><span class="num">1</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T16:00:35.000Z">16:00 UTC</time><span class="r-cat" data-cat="release">Release</span><span>Google DeepMind Blog</span><span class="r-cov">3 sources</span></div><a class="r-title" href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/" rel="noopener nofollow" target="_blank">Advancing frontier cyber defense with Gemini Titanium</a></div></li>
+        <li class="day-item"><span class="num">2</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T14:20:09.013Z">14:20 UTC</time><span class="r-cat" data-cat="advisory">Advisory</span><span class="r-sev" data-sev="HIGH">HIGH</span><span>NVD CVEs (LLM, prompt injection, MCP)</span></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-152984" rel="noopener nofollow" target="_blank">CVE-2026-152984: ARTEX-Ultra through commit e71b3b3 contains an indirect prompt injection vulnerability that allows remote attackers to execute shell command…</a></div></li>
+        <li class="day-item"><span class="num">3</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T08:18:44.000Z">08:18 UTC</time><span class="r-cat" data-cat="security">Security</span><span>SecurityWeek</span><span class="r-cov">2 sources</span></div><a class="r-title" href="https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/" rel="noopener nofollow" target="_blank">Critical VMware vCenter Flaw Exploited in AI-Assisted Attack</a></div></li>
+        <li class="day-item"><span class="num">4</span><div class="day-body"><div class="r-line"><time datetime="2026-12-15T23:54:07.000Z">23:54 UTC</time><span class="r-cat" data-cat="news">News</span><span>Simon Willison&#39;s Weblog</span><span class="r-cov">2 sources</span></div><a class="r-title" href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/" rel="noopener nofollow" target="_blank">Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)</a></div></li>
+        <li class="day-item"><span class="num">5</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T17:15:00.000Z">17:15 UTC</time><span class="r-cat" data-cat="news">News</span><span>Techmeme</span></div><a class="r-title" href="https://www.techmeme.com/261216/p55#a261216p55" rel="noopener nofollow" target="_blank">Gambit: hackers hit the DOJ as part of AI cyberattacks exploiting vulnerable Microsoft IIS servers; source: hackers stole data on law enforcement personnel (Thomas Brewster/Forbes)</a></div></li>
+        <li class="day-item"><span class="num">6</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T05:00:00.000Z">05:00 UTC</time><span class="r-cat" data-cat="research">Research</span><span>arXiv cs.CR</span></div><a class="r-title" href="https://arxiv.org/abs/2612.23209" rel="noopener nofollow" target="_blank">Multimodal Authority Routing for Inference-Time Jailbreak Defense</a></div></li>
+        <li class="day-item"><span class="num">7</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T05:00:00.000Z">05:00 UTC</time><span class="r-cat" data-cat="research">Research</span><span>arXiv cs.CR</span></div><a class="r-title" href="https://arxiv.org/abs/2612.23265" rel="noopener nofollow" target="_blank">When the Agent&#39;s Model Is the Attacker: Prompt-Injection Defenses as Control Protocols</a></div></li>
+        <li class="day-item"><span class="num">8</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T05:00:00.000Z">05:00 UTC</time><span class="r-cat" data-cat="research">Research</span><span>arXiv cs.CR</span></div><a class="r-title" href="https://arxiv.org/abs/2612.23993" rel="noopener nofollow" target="_blank">Defending Agents against Indirect Prompt Injection with an Adaptive Taxonomy</a></div></li>
+        <li class="day-item"><span class="num">9</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T05:00:00.000Z">05:00 UTC</time><span class="r-cat" data-cat="research">Research</span><span>arXiv cs.CR</span></div><a class="r-title" href="https://arxiv.org/abs/2612.24715" rel="noopener nofollow" target="_blank">Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts</a></div></li>
+        <li class="day-item"><span class="num">10</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T05:00:00.000Z">05:00 UTC</time><span class="r-cat" data-cat="research">Research</span><span>arXiv cs.CR</span></div><a class="r-title" href="https://arxiv.org/abs/2612.24374" rel="noopener nofollow" target="_blank">Jailbreak Vaccine: A Semantically Preserving Internal Defense Against Harmful Content Generated by Diffusion Models</a></div></li>
+        <li class="day-item"><span class="num">11</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T05:30:37.000Z">05:30 UTC</time><span class="r-cat" data-cat="news">News</span><span>Simon Willison&#39;s Weblog</span></div><a class="r-title" href="https://simonwillison.net/2026/Dec/16/datasette/" rel="noopener nofollow" target="_blank">datasette 1.0a49</a></div></li>
+        <li class="day-item"><span class="num">12</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T03:17:50.100Z">03:17 UTC</time><span class="r-cat" data-cat="advisory">Advisory</span><span class="r-sev" data-sev="HIGH">HIGH</span><span>NVD CVEs (LLM, prompt injection, MCP)</span></div><a class="r-title" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142484" rel="noopener nofollow" target="_blank">CVE-2026-142484: The GPTranslate – Multilingual AI Translation Agent for WordPress: Translate Your Site with AI plugin for WordPress is vulnerable to Stored …</a></div></li>
+        <li class="day-item"><span class="num">13</span><div class="day-body"><div class="r-line"><time datetime="2026-12-16T00:00:00.000Z">00:00 UTC</time><span class="r-cat" data-cat="release">Release</span><span>OpenAI News</span></div><a class="r-title" href="https://openai.com/business/customer-stories/brex-daybreak-security-reviews" rel="noopener nofollow" target="_blank">How Brex is testing Daybreak to speed up security reviews</a></div></li>
+        <li class="day-item"><span class="num">14</span><div class="day-body"><div class="r-line"><time datetime="2026-12-15T22:58:14.000Z">22:58 UTC</time><span class="r-cat" data-cat="news">News</span><span>Simon Willison&#39;s Weblog</span></div><a class="r-title" href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/" rel="noopener nofollow" target="_blank">datasette-agent-sandbox-sprites 0.1a0</a></div></li>
+        <li class="day-item"><span class="num">15</span><div class="day-body"><div class="r-line"><time datetime="2026-12-15T22:50:58.000Z">22:50 UTC</time><span class="r-cat" data-cat="news">News</span><span>Simon Willison&#39;s Weblog</span></div><a class="r-title" href="https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/" rel="noopener nofollow" target="_blank">datasette-agent-sandbox 0.1a0</a></div></li>
         <!-- radar:latest:end -->
-        </ol>
+            </ol>
+          </div>
+        </div>
       </div>
-      <button type="button" class="btn radar-more" id="radar-more" hidden>Show more</button>
+    </section>
+
+    <section class="radar-app" id="search" aria-labelledby="radar-search-title">
+      <div class="brief-row">
+        <h2 class="brief-label" id="radar-search-title">Search all 30 days<small class="mono">Every source, every item</small></h2>
+        <div>
+          <form class="radar-search" id="radar-form" role="search" action="radar.html#search" method="get">
+            <label class="sr-only" for="radar-q">Search AI news and AI security sources</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="radar-q" name="q" autocomplete="off" spellcheck="false" placeholder='Try "AI bugs" or "prompt injection"'>
+            <kbd class="hide-sm" aria-hidden="true">/</kbd>
+            <button class="btn btn-dark" type="submit">Search</button>
+          </form>
+          <div class="radar-suggest" id="radar-suggest" aria-label="Suggested searches"></div>
+          <div id="radar-search-results" hidden>
+            <div class="radar-toolbar">
+              <div class="radar-cats" id="radar-cats" role="group" aria-label="Type"></div>
+              <div class="radar-range" id="radar-range" role="group" aria-label="Time range">
+                <button type="button" data-hours="24">24h</button>
+                <button type="button" data-hours="72">3d</button>
+                <button type="button" data-hours="168" aria-pressed="true">7d</button>
+                <button type="button" data-hours="720">30d</button>
+              </div>
+            </div>
+            <div class="radar-meta">
+              <p class="mono" id="radar-count"></p>
+              <span class="mono" id="radar-understood"></span>
+            </div>
+            <div id="radar-results" class="radar-results" aria-live="polite"></div>
+            <button type="button" class="btn radar-more" id="radar-more" hidden>Show more</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="radar-how">
@@ -266,7 +206,7 @@ With SELinux, a…</a></li>
       <div class="about-grid radar-how-grid">
         <div class="pillars">
           <div class="pillar"><span class="ic"><svg class="icon"><use href="#i-rss"/></svg></span><div><h3>Fetch</h3><p>Every 3 hours a GitHub Action reads 58 feeds: AI lab blogs, AI security researchers, arXiv, Hacker News, GitHub Security Advisories and NVD CVEs for AI packages, tool releases and AI YouTube channels.</p></div></div>
-          <div class="pillar"><span class="ic red"><svg class="icon"><use href="#i-filter"/></svg></span><div><h3>Filter</h3><p>General security and tech feeds only count when an item is about AI. Advisories are kept only for AI packages such as LangChain, vLLM, Ollama, Transformers and MCP servers.</p></div></div>
+          <div class="pillar"><span class="ic red"><svg class="icon"><use href="#i-filter"/></svg></span><div><h3>Rank</h3><p>Critical AI CVEs, first-party lab news, AI security research and stories that several sources cover rank highest; release candidates and paper floods rank lowest. General security feeds only count when an item is about AI.</p></div></div>
           <div class="pillar"><span class="ic green"><svg class="icon"><use href="#i-search"/></svg></span><div><h3>Search</h3><p>Your search runs in the browser. "AI bugs" means CVEs, jailbreaks, prompt injection and exploits; "model releases" means launches; any other word must appear. Quote a phrase to match it whole.</p></div></div>
         </div>
         <div>

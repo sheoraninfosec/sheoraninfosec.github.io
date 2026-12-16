@@ -7,6 +7,9 @@
 - `.github/workflows/radar.yml` runs it every 3 hours and commits the result,
   which redeploys GitHub Pages. Run it by hand from the Actions tab
   ("AI News Radar" → "Run workflow").
+- `lib/rank.js` scores every item (source weight, CVE severity, AI security
+  topics, how many sources cover the story, age). The page uses the scores for
+  "This week's top news" and to order each day.
 - Search logic lives in `assets/js/radar-search.js` and is shared by the page
   and the build.
 
