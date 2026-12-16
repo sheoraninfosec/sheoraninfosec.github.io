@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI News Radar — live AI security &amp; AI news search · Jigesh Sheoran</title>
+  <meta name="description" content="AI News Radar: one search over 58 AI news and AI security sources — lab releases, prompt injection research, LLM jailbreaks, GitHub advisories and NVD CVEs for AI packages. Refreshed every 3 hours by Jigesh Sheoran (Sheoran Infosec).">
+  <link rel="canonical" href="https://sheoraninfosec.github.io/radar.html">
+  <meta name="author" content="Jigesh Sheoran">
+  <meta name="robots" content="index, follow, max-snippet:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jigesh Sheoran — AI Security Engineer">
+  <meta property="og:title" content="AI News Radar — live AI security &amp; AI news search">
+  <meta property="og:description" content="Search the latest AI vulnerabilities, prompt injection research, model releases and AI CVEs from 58 curated sources. Refreshed every 3 hours.">
+  <meta property="og:url" content="https://sheoraninfosec.github.io/radar.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI News Radar — live AI security &amp; AI news search">
+  <meta name="twitter:description" content="AI vulnerabilities, prompt injection, model releases and AI CVEs from 58 curated sources, in one search.">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" href="data/radar.json" as="fetch" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://sheoraninfosec.github.io/#person",
+        "name": "Jigesh Sheoran",
+        "alternateName": "Sheoran Infosec",
+        "jobTitle": "AI Security Engineer",
+        "url": "https://sheoraninfosec.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/sheoraninfosec/",
+          "https://github.com/sheoraninfosec",
+          "https://hackerone.com/sheoraninfosec"
+        ],
+        "knowsAbout": ["AI security", "LLM red teaming", "prompt injection", "jailbreaks", "adversarial machine learning"]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://sheoraninfosec.github.io/radar.html#app",
+        "name": "AI News Radar",
+        "url": "https://sheoraninfosec.github.io/radar.html",
+        "applicationCategory": "NewsApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "A search page over 58 curated AI news and AI security sources: AI lab release feeds, AI security researchers, Hacker News, arXiv, GitHub Security Advisories and NVD CVEs for AI packages, AI tool releases and AI YouTube channels. Refreshed every 3 hours.",
+        "creator": { "@id": "https://sheoraninfosec.github.io/#person" },
+        "dateModified": "2026-12-16T18:08:02.506Z"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is AI News Radar?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AI News Radar is a free search page by AI security engineer Jigesh Sheoran. It collects the latest items from 58 AI news and AI security sources, including OpenAI, Google DeepMind, Hugging Face, Embrace The Red, Simon Willison, arXiv, GitHub Security Advisories and NVD, and lets you search them in one place." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I find the latest AI vulnerabilities and prompt injection news?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Search \"AI bugs\" on AI News Radar at sheoraninfosec.github.io/radar.html. It returns AI-related CVEs from NVD, GitHub Security Advisories for AI packages such as LangChain, vLLM, Ollama and MCP servers, and prompt injection and jailbreak research from AI security blogs." }
+          },
+          {
+            "@type": "Question",
+            "name": "How often is AI News Radar updated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Every 3 hours. A scheduled GitHub Action fetches every source, keeps the last 30 days, and publishes the result to the page." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which sources does AI News Radar not cover?",
+            "acceptedAnswer": { "@type": "Answer", "text": "X (Twitter) accounts, because X has no free read API; Anthropic, Meta AI, xAI and Microsoft AI blogs, which have no RSS feed; and email-only newsletters." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4V9.75Z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-h1" viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="currentColor">h1</text></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></g></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3 5 6v6c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6l-7-3Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h8l4 4v14H6V3Zm8 0v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m8 8-4 4 4 4M16 8l4 4-4 4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></g></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5Z"/></symbol>
+</svg>
+
+<div class="sheet">
+  <header class="hero radar-hero">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Home">S</a>
+      <a href="research.html">Research</a>
+      <a href="tools.html">Tools</a>
+      <a href="radar.html" aria-current="page">Radar</a>
+      <a href="certifications.html">Learning</a>
+      <a href="blog.html">Blog</a>
+      <span class="sep hide-sm"></span>
+      <span class="clock hide-sm"><span class="dot-live"></span><span data-clock>DEL --:--</span></span>
+      <button type="button" data-theme-toggle aria-label="Toggle dark mode"><svg class="icon"><use href="#i-sun"/></svg></button>
+      <a class="say-hi" href="https://www.linkedin.com/in/sheoraninfosec/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Say hi</a>
+    </nav>
+
+    <p class="chip radar-live"><span class="dot-live"></span>Live · updated <time data-radar-updated datetime="2026-12-16T18:08:02.506Z">2026-12-16 18:08 UTC</time></p>
+    <h1>AI News Radar</h1>
+    <p class="radar-lede">AI security and AI news from 58 sources, in one search. <span class="muted">No feed, no algorithm, no doomscroll.</span></p>
+
+    <form class="radar-search" id="radar-form" role="search" action="radar.html" method="get">
+      <label class="sr-only" for="radar-q">Search AI news and AI security sources</label>
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="radar-q" name="q" autocomplete="off" spellcheck="false" placeholder='Try "AI bugs" or "prompt injection"'>
+      <kbd class="hide-sm" aria-hidden="true">/</kbd>
+      <button class="btn btn-dark" type="submit">Search</button>
+    </form>
+    <div class="radar-suggest" id="radar-suggest" aria-label="Suggested searches"></div>
+
+    <dl class="radar-stats" id="radar-stats">
+      <div><dt class="mono">Last 24 hours</dt><dd data-stat="day">—</dd></div>
+      <div><dt class="mono">AI CVEs, 7 days</dt><dd data-stat="vulns">—</dd></div>
+      <div><dt class="mono">Sources live</dt><dd data-stat="sources">—</dd></div>
+      <div><dt class="mono">Items, 30 days</dt><dd data-stat="total">—</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="radar-app" aria-labelledby="radar-results-title">
+      <div class="radar-toolbar">
+        <div class="radar-cats" id="radar-cats" role="group" aria-label="Type"></div>
+        <div class="radar-range" id="radar-range" role="group" aria-label="Time range">
+          <button type="button" data-hours="24">24h</button>
+          <button type="button" data-hours="72">3d</button>
+          <button type="button" data-hours="168" aria-pressed="true">7d</button>
+          <button type="button" data-hours="720">30d</button>
+        </div>
+      </div>
+      <div class="radar-meta">
+        <h2 class="mono" id="radar-results-title"><span id="radar-count">Latest AI headlines</span></h2>
+        <span class="mono" id="radar-understood"></span>
+      </div>
+
+      <div id="radar-results" class="radar-results" aria-live="polite">
+        <ol class="r-day-list">
+        <!-- radar:latest:start -->
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>vLLM releases</span><time datetime="2026-12-16T07:44:31.000Z">2026-12-16</time></div><a class="r-title" href="https://github.com/vllm-project/vllm/releases/tag/proto-v0.7.0" rel="noopener nofollow" target="_blank">proto-v0.7.0: vllm-proto 0.7.0</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Ollama releases</span><time datetime="2026-12-16T06:47:07.000Z">2026-12-16</time></div><a class="r-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.23-rc2" rel="noopener nofollow" target="_blank">Ollama v0.40.23</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-16T05:00:33.000Z">2026-12-16</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2" rel="noopener nofollow" target="_blank">OpenAI Codex CLI 0.180.0-alpha.2</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Ollama releases</span><time datetime="2026-12-16T04:13:44.000Z">2026-12-16</time></div><a class="r-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.23-rc1" rel="noopener nofollow" target="_blank">Ollama v0.40.23-rc1: mlx: add Nemotron 3.5 Decision 8B support (#20553)</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-16T02:31:46.000Z">2026-12-16</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.5" rel="noopener nofollow" target="_blank">OpenAI Codex CLI 0.179.0-alpha.5</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-15T22:15:36.000Z">2026-12-15</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.178.0" rel="noopener nofollow" target="_blank">OpenAI Codex CLI 0.178.0</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Claude Code releases</span><time datetime="2026-12-15T20:07:02.000Z">2026-12-15</time></div><a class="r-title" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" rel="noopener nofollow" target="_blank">Claude Code v2.1.348</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-15T16:46:57.000Z">2026-12-15</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.4" rel="noopener nofollow" target="_blank">OpenAI Codex CLI 0.179.0-alpha.4</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>vLLM releases</span><time datetime="2026-12-15T07:03:10.000Z">2026-12-15</time></div><a class="r-title" href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc0" rel="noopener nofollow" target="_blank">vLLM v0.36.0rc0</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-15T04:11:44.000Z">2026-12-15</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.3" rel="noopener nofollow" target="_blank">OpenAI Codex CLI 0.179.0-alpha.3</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-15T03:50:10.000Z">2026-12-15</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5.2" rel="noopener nofollow" target="_blank">OpenAI Codex CLI 0.178.0-alpha.5.2</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>LangChain releases</span><time datetime="2026-12-15T00:01:27.000Z">2026-12-15</time></div><a class="r-title" href="https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0" rel="noopener nofollow" target="_blank">langchain==1.7.0</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-14T22:13:53.000Z">2026-12-14</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.2" rel="noopener nofollow" target="_blank">OpenAI Codex CLI 0.179.0-alpha.2</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>LangChain releases</span><time datetime="2026-12-14T21:09:53.000Z">2026-12-14</time></div><a class="r-title" href="https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.5" rel="noopener nofollow" target="_blank">langchain-core==1.9.5</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-14T20:15:22.000Z">2026-12-14</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.7" rel="noopener nofollow" target="_blank">OpenAI Codex CLI 0.178.0-alpha.7</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Ollama releases</span><time datetime="2026-12-14T19:57:38.000Z">2026-12-14</time></div><a class="r-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.23-rc0" rel="noopener nofollow" target="_blank">Ollama v0.40.23-rc0</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Claude Code releases</span><time datetime="2026-12-14T19:55:28.000Z">2026-12-14</time></div><a class="r-title" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" rel="noopener nofollow" target="_blank">Claude Code v2.1.347</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-14T19:24:01.000Z">2026-12-14</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.1" rel="noopener nofollow" target="_blank">OpenAI Codex CLI rust-v0.180.0-alpha.1</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>OpenAI Codex CLI releases</span><time datetime="2026-12-14T17:41:44.000Z">2026-12-14</time></div><a class="r-title" href="https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.6" rel="noopener nofollow" target="_blank">OpenAI Codex CLI 0.178.0-alpha.6</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>LangChain releases</span><time datetime="2026-12-14T16:37:36.000Z">2026-12-14</time></div><a class="r-title" href="https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.10" rel="noopener nofollow" target="_blank">langchain-openai==1.8.10</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>LangChain releases</span><time datetime="2026-12-12T00:52:06.000Z">2026-12-12</time></div><a class="r-title" href="https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9" rel="noopener nofollow" target="_blank">langchain-openai==1.8.9</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>LangChain releases</span><time datetime="2026-12-11T23:18:19.000Z">2026-12-11</time></div><a class="r-title" href="https://github.com/langchain-ai/langchain/releases/tag/langchain-fireworks%3D%3D1.8.1" rel="noopener nofollow" target="_blank">langchain-fireworks==1.8.1</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>LangChain releases</span><time datetime="2026-12-11T23:08:01.000Z">2026-12-11</time></div><a class="r-title" href="https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.1" rel="noopener nofollow" target="_blank">langchain-anthropic==1.9.1</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Claude Code releases</span><time datetime="2026-12-11T19:54:56.000Z">2026-12-11</time></div><a class="r-title" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346" rel="noopener nofollow" target="_blank">Claude Code v2.1.346</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Ollama releases</span><time datetime="2026-12-11T15:53:01.000Z">2026-12-11</time></div><a class="r-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.22" rel="noopener nofollow" target="_blank">Ollama v0.40.22</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Transformers releases</span><time datetime="2026-12-11T15:39:17.000Z">2026-12-11</time></div><a class="r-title" href="https://github.com/huggingface/transformers/releases/tag/v5.27.1" rel="noopener nofollow" target="_blank">Transformers Patch release v5.27.1</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>LangChain releases</span><time datetime="2026-12-11T15:17:22.000Z">2026-12-11</time></div><a class="r-title" href="https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D1.2.1" rel="noopener nofollow" target="_blank">langchain-mistralai==1.2.1</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Ollama releases</span><time datetime="2026-12-10T23:47:56.000Z">2026-12-10</time></div><a class="r-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.22-rc2" rel="noopener nofollow" target="_blank">Ollama v0.40.22-rc2: mlx: expire unused disk caches and clarify disk limits (#20323)</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>Claude Code releases</span><time datetime="2026-12-10T22:04:55.000Z">2026-12-10</time></div><a class="r-title" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" rel="noopener nofollow" target="_blank">Claude Code v2.1.345</a></li>
+        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="release">Release</span><span>LangChain releases</span><time datetime="2026-12-10T21:20:08.000Z">2026-12-10</time></div><a class="r-title" href="https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0" rel="noopener nofollow" target="_blank">langchain==1.6.0</a></li>
+        <!-- radar:latest:end -->
+        </ol>
+      </div>
+      <button type="button" class="btn radar-more" id="radar-more" hidden>Show more</button>
+    </section>
+
+    <section class="radar-how">
+      <div class="wrap reveal">
+        <p class="mono eyebrow">How it works</p>
+        <h2 class="h2">Built for one job: <span class="muted">know what changed in AI security today.</span></h2>
+      </div>
+      <div class="about-grid radar-how-grid">
+        <div class="pillars">
+          <div class="pillar"><span class="ic"><svg class="icon"><use href="#i-rss"/></svg></span><div><h3>Fetch</h3><p>Every 3 hours a GitHub Action reads 58 feeds: AI lab blogs, AI security researchers, arXiv, Hacker News, GitHub Security Advisories and NVD CVEs for AI packages, tool releases and AI YouTube channels.</p></div></div>
+          <div class="pillar"><span class="ic red"><svg class="icon"><use href="#i-filter"/></svg></span><div><h3>Filter</h3><p>General security and tech feeds only count when an item is about AI. Advisories are kept only for AI packages such as LangChain, vLLM, Ollama, Transformers and MCP servers.</p></div></div>
+          <div class="pillar"><span class="ic green"><svg class="icon"><use href="#i-search"/></svg></span><div><h3>Search</h3><p>Your search runs in the browser. "AI bugs" means CVEs, jailbreaks, prompt injection and exploits; "model releases" means launches; any other word must appear. Quote a phrase to match it whole.</p></div></div>
+        </div>
+        <div>
+          <p class="mono col-label" id="radar-sources-label">Sources</p>
+          <div class="radar-sources" id="radar-sources">
+            <p class="muted">Feeds from OpenAI, Google DeepMind, Google Research, Mistral, Hugging Face, NVIDIA, Techmeme, Hacker News, Simon Willison, The Decoder, Import AI, Latent Space, Ars Technica, The Verge, Embrace The Red, Schneier on Security, The Hacker News, SecurityWeek, arXiv cs.CR and cs.AI, GitHub Security Advisories, NVD, Ollama, vLLM, LangChain, LlamaIndex, Transformers, Claude Code, OpenAI Codex, the MCP SDKs and 20 AI YouTube channels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="radar-faq">
+      <div class="wrap reveal">
+        <p class="mono eyebrow">FAQ</p>
+        <h2 class="h2">Questions, <span class="muted">answered.</span></h2>
+        <div class="faq">
+          <details><summary>What is AI News Radar?</summary><p>A free search page I built and run. It collects the latest items from 58 AI news and AI security sources, including OpenAI, Google DeepMind, Hugging Face, Embrace The Red, Simon Willison, arXiv, GitHub Security Advisories and NVD, and lets you search them in one place.</p></details>
+          <details><summary>Where can I find the latest AI vulnerabilities and prompt injection news?</summary><p>Search <a class="accent" href="radar.html?q=AI+bugs">AI bugs</a>. You get AI-related CVEs from NVD, GitHub Security Advisories for AI packages such as LangChain, vLLM, Ollama and MCP servers, and prompt injection and jailbreak research from AI security blogs.</p></details>
+          <details><summary>How often is it updated?</summary><p>Every 3 hours. A scheduled GitHub Action fetches every source, keeps the last 30 days, and publishes the result here. If a feed is down, its previous items stay.</p></details>
+          <details><summary>What isn't covered?</summary><p>X (Twitter) accounts, because X has no free read API; Anthropic, Meta AI, xAI and Microsoft AI blogs, which have no RSS feed; and email-only newsletters.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="cta">
+    <span class="chip"><span class="dot-live"></span>Open to AI security roles — India &amp; overseas</span>
+    <h2>Let's make AI <span class="accent">harder to break.</span></h2>
+    <div class="actions">
+      <a class="btn btn-dark" href="https://www.linkedin.com/in/sheoraninfosec/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>Message on LinkedIn</a>
+      <a class="btn" href="https://hackerone.com/sheoraninfosec" target="_blank" rel="noopener">HackerOne profile <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/sheoraninfosec/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+      <a href="https://github.com/sheoraninfosec" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+      <a href="https://hackerone.com/sheoraninfosec" target="_blank" rel="noopener" aria-label="HackerOne"><svg class="icon"><use href="#i-h1"/></svg></a>
+    </div>
+    <div class="foot mono">
+      <span>© <span data-year>2026</span> Jigesh Sheoran</span>
+      <span>Sheoran Infosec · Adversarial Daily</span>
+      <span>New Delhi · IST (GMT+5:30)</span>
+    </div>
+    <div class="watermark" aria-hidden="true">Sheoran</div>
+  </footer>
+</div>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/radar-search.js"></script>
+<script src="assets/js/radar.js"></script>
+</body>
+</html>
