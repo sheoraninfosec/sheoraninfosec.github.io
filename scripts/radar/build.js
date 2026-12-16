@@ -25,6 +25,7 @@ const path = require('path');
 const { SOURCES, SKIPPED } = require('./sources');
 const { fetchSource } = require('./lib/fetchers');
 const { isAi } = require('../../assets/js/radar-search');
+const { rankItems, topStories } = require('./lib/rank');
 
 const ROOT = path.join(__dirname, '..', '..');
 const DATA_FILE = path.join(ROOT, 'data', 'radar.json');
@@ -34,7 +35,7 @@ const SITEMAP_FILE = path.join(ROOT, 'sitemap.xml');
 const DAYS = 30;
 const MAX_PER_SOURCE = 80; // arXiv alone posts hundreds a day
 const SUMMARY_CHARS = 280;
-const SNAPSHOT_ITEMS = 30;
+const SNAPSHOT_ITEMS = 15;
 const CONCURRENCY = 8;
 
 function readPrevious() {
@@ -113,13 +114,43 @@ function escapeHtml(text) {
 
 const CAT_LABEL = { news: 'News', release: 'Release', security: 'Security', advisory: 'Advisory', research: 'Research', community: 'Community', video: 'Video', status: 'Status' };
 
-function renderSnapshot(items) {
-  const top = items.filter(item => item.published && item.category !== 'status' && isAi(item)).slice(0, SNAPSHOT_ITEMS);
-  const rows = top.map(item => {
+function splitSeverity(title) {
+  const m = /^\[(CRITICAL|HIGH|MEDIUM|MODERATE|LOW|UNKNOWN)\]\s*/i.exec(title);
+  if (!m) return { sev: '', title };
+  const sev = m[1].toUpperCase() === 'MODERATE' ? 'MEDIUM' : m[1].toUpperCase();
+  return { sev: sev === 'UNKNOWN' ? '' : sev, title: title.slice(m[0].length) };
+}
+
+function metaLine(item, lead) {
+  const { sev } = splitSeverity(item.title);
+  const parts = [lead || ''];
+  parts.push(`<span class="r-cat" data-cat="${item.category}">${CAT_LABEL[item.category] || item.category}</span>`);
+  if (sev) parts.push(`<span class="r-sev" data-sev="${sev}">${sev}</span>`);
+  parts.push(`<span>${escapeHtml(item.source)}</span>`);
+  if (item.coverage > 1) parts.push(`<span class="r-cov">${item.coverage} sources</span>`);
+  return `<div class="r-line">${parts.join('')}</div>`;
+}
+
+/** Static "This week's top news" cards, so crawlers see the ranking. */
+function renderTop(top) {
+  return top.map((item, i) => {
     const iso = new Date(item.published).toISOString();
-    return `        <li class="r-item"><div class="r-line"><span class="r-cat" data-cat="${item.category}">${CAT_LABEL[item.category] || item.category}</span><span>${escapeHtml(item.source)}</span><time datetime="${iso}">${iso.slice(0, 10)}</time></div><a class="r-title" href="${escapeHtml(item.link)}" rel="noopener nofollow" target="_blank">${escapeHtml(item.title)}</a></li>`;
-  });
-  return rows.join('\n');
+    const big = i < 2;
+    const title = splitSeverity(item.title).title;
+    return `        <li class="top-item${big ? ' big' : ''}"><span class="num">${i + 1}</span><div class="top-card">${metaLine(item, `<time datetime="${iso}">${iso.slice(0, 10)}</time>`)}<a class="r-title" href="${escapeHtml(item.link)}" rel="noopener nofollow" target="_blank">${escapeHtml(title)}</a>${big && item.summary && item.summary !== item.title ? `<p class="r-sum">${escapeHtml(item.summary)}</p>` : ''}</div></li>`;
+  }).join('\n');
+}
+
+/** Static list of the most important AI items of the last 24 hours. */
+function renderSnapshot(items, now = Date.now()) {
+  const day = items
+    .filter(item => item.published > now - 24 * 3600 * 1000 && item.category !== 'status' && !item.dup && item.score >= 1 && isAi(item))
+    .sort((a, b) => (b.score || 0) - (a.score || 0))
+    .slice(0, SNAPSHOT_ITEMS);
+  return day.map((item, i) => {
+    const iso = new Date(item.published).toISOString();
+    return `        <li class="day-item"><span class="num">${i + 1}</span><div class="day-body">${metaLine(item, `<time datetime="${iso}">${iso.slice(11, 16)} UTC</time>`)}<a class="r-title" href="${escapeHtml(item.link)}" rel="noopener nofollow" target="_blank">${escapeHtml(splitSeverity(item.title).title)}</a></div></li>`;
+  }).join('\n');
 }
 
 function replaceBetween(text, start, end, replacement) {
@@ -129,9 +160,10 @@ function replaceBetween(text, start, end, replacement) {
   return text.slice(0, a + start.length) + '\n' + replacement + '\n        ' + text.slice(b);
 }
 
-function updatePage(items, generatedAt) {
+function updatePage(items, top, generatedAt) {
   let html = fs.readFileSync(PAGE_FILE, 'utf8');
-  html = replaceBetween(html, '<!-- radar:latest:start -->', '<!-- radar:latest:end -->', renderSnapshot(items));
+  html = replaceBetween(html, '<!-- radar:top:start -->', '<!-- radar:top:end -->', renderTop(top));
+  html = replaceBetween(html, '<!-- radar:latest:start -->', '<!-- radar:latest:end -->', renderSnapshot(items, generatedAt));
   const iso = new Date(generatedAt).toISOString();
   html = html.replace(/("dateModified":\s*")[^"]*(")/g, `$1${iso}$2`);
   html = html.replace(/(<time data-radar-updated datetime=")[^"]*(">)[^<]*(<\/time>)/, `$1${iso}$2${iso.slice(0, 16).replace('T', ' ')} UTC$3`);
@@ -165,10 +197,12 @@ async function main() {
     return;
   }
 
-  const data = { generatedAt, days: DAYS, totalSources: SOURCES.length, okSources: ok, sources, skipped: SKIPPED, items };
+  rankItems(items, generatedAt);
+  const top = topStories(items, { now: generatedAt });
+  const data = { generatedAt, top: top.map(item => item.link), days: DAYS, totalSources: SOURCES.length, okSources: ok, sources, skipped: SKIPPED, items };
   fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
   fs.writeFileSync(DATA_FILE, JSON.stringify(data));
-  updatePage(items, generatedAt);
+  updatePage(items, top, generatedAt);
   updateSitemap(generatedAt);
   console.log(`[radar] ${ok}/${SOURCES.length} sources ok, ${items.length} items, ${(fs.statSync(DATA_FILE).size / 1024).toFixed(0)} KB`);
 }
@@ -180,4 +214,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { withToolName, normalize, dedupe, renderSnapshot, replaceBetween, escapeHtml };
+module.exports = { withToolName, normalize, dedupe, renderTop, renderSnapshot, splitSeverity, replaceBetween, escapeHtml };

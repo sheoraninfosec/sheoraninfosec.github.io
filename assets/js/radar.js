@@ -15,7 +15,7 @@
   const PAGE = 60;
   const HOUR = 3600 * 1000;
 
-  const state = { items: [], q: "", category: "", hours: 168, shown: PAGE, data: null };
+  const state = { items: [], q: "", category: "", hours: 720, shown: PAGE, data: null };
 
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -68,7 +68,7 @@
     state.q = (p.get("q") || "").slice(0, 200);
     state.category = CATS.some(([id]) => id === p.get("type")) ? p.get("type") : "";
     const h = Number(p.get("range"));
-    state.hours = [24, 72, 168, 720].includes(h) ? h : 168;
+    state.hours = [24, 72, 168, 720].includes(h) ? h : 720;
     $("radar-q").value = state.q;
   }
 
@@ -76,9 +76,9 @@
     const p = new URLSearchParams();
     if (state.q) p.set("q", state.q);
     if (state.category) p.set("type", state.category);
-    if (state.hours !== 168) p.set("range", String(state.hours));
+    if (state.hours !== 720) p.set("range", String(state.hours));
     const qs = p.toString();
-    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs + "#search" : ""));
   }
 
   // ---------- rendering ----------
@@ -166,6 +166,10 @@
   function update() {
     state.shown = PAGE;
     writeUrl();
+    const active = Boolean(state.q || state.category);
+    $("radar-search-results").hidden = !active;
+    renderSuggest();
+    if (!active) return;
     renderRange();
     renderSuggest();
     const sinceMs = Date.now() - state.hours * HOUR;
@@ -185,19 +189,142 @@
     renderResults(results);
   }
 
-  function renderStats(data) {
-    const now = Date.now();
-    const isAi = window.RadarSearch.isAi;
-    const set = (k, v) => { const node = document.querySelector('[data-stat="' + k + '"]'); if (node) node.textContent = v; };
-    set("day", state.items.filter(i => i.published > now - 24 * HOUR && i.category !== "status" && isAi(i)).length);
-    set("vulns", state.items.filter(i => i.category === "advisory" && i.published > now - 168 * HOUR).length);
-    set("sources", data.okSources + "/" + data.totalSources);
-    set("total", state.items.length.toLocaleString());
+  function renderUpdated(data) {
     const stamp = document.querySelector("[data-radar-updated]");
     if (stamp && data.generatedAt) {
       stamp.dateTime = new Date(data.generatedAt).toISOString();
       stamp.textContent = ago(data.generatedAt);
       stamp.title = new Date(data.generatedAt).toLocaleString();
+    }
+  }
+
+  // ---------- briefing: top 5 of the week, then day by day ----------
+  const DAY_SHOW = { 0: 5, 1: 4 }; // today 5, yesterday 4, older days 5
+  const byScore = (a, b) => (b.score || 0) - (a.score || 0) || (b.published || 0) - (a.published || 0);
+  // Day lists skip repeats, status pages and low-signal items (most arXiv cs.AI papers); search still finds them.
+  const briefable = item => item.published && item.category !== "status" && !item.dup && (item.score === undefined || item.score >= 1) && window.RadarSearch.isAi(item);
+
+  function metaLine(item, lead) {
+    const line = el("div", { class: "r-line" });
+    if (lead) line.appendChild(lead);
+    line.appendChild(el("span", { class: "r-cat", "data-cat": item.category }, CAT_LABEL[item.category] || item.category));
+    const { sev } = splitSeverity(item.title);
+    if (sev) line.appendChild(el("span", { class: "r-sev", "data-sev": sev }, sev));
+    line.appendChild(el("span", {}, item.source));
+    if (item.coverage > 1) line.appendChild(el("span", { class: "r-cov", title: "Covered by " + item.coverage + " sources" }, item.coverage + " sources"));
+    if (lastVisit && item.published > lastVisit) line.appendChild(el("span", { class: "r-new" }, "NEW"));
+    return line;
+  }
+
+  function titleLink(item) {
+    return el("a", { class: "r-title", href: safeHref(item.link), target: "_blank", rel: "noopener noreferrer nofollow" }, splitSeverity(item.title).title);
+  }
+
+  function renderTop() {
+    const byLink = new Map(state.items.map(i => [i.link, i]));
+    let top = (state.data.top || []).map(link => byLink.get(link)).filter(Boolean);
+    if (!top.length) top = state.items.filter(i => briefable(i) && i.published > Date.now() - 7 * 24 * HOUR).sort(byScore).slice(0, 5);
+    if (!top.length) return;
+    const list = $("radar-top");
+    list.replaceChildren();
+    top.forEach((item, i) => {
+      const li = el("li", { class: "top-item" + (i < 2 ? " big" : "") });
+      li.appendChild(el("span", { class: "num" }, String(i + 1)));
+      const card = el("div", { class: "top-card" });
+      card.appendChild(metaLine(item, el("time", { datetime: new Date(item.published).toISOString() }, ago(item.published))));
+      card.appendChild(titleLink(item));
+      if (i < 2 && item.summary && item.summary !== item.title) card.appendChild(el("p", { class: "r-sum" }, item.summary));
+      li.appendChild(card);
+      list.appendChild(li);
+    });
+  }
+
+  function dayItem(item, n) {
+    const li = el("li", { class: "day-item" });
+    li.appendChild(el("span", { class: "num" }, String(n)));
+    const body = el("div", { class: "day-body" });
+    const time = el("time", { datetime: new Date(item.published).toISOString(), title: new Date(item.published).toLocaleString() }, timeFmt.format(new Date(item.published)));
+    body.appendChild(metaLine(item, time));
+    body.appendChild(titleLink(item));
+    li.appendChild(body);
+    return li;
+  }
+
+  function dayList(items, show) {
+    const frag = document.createDocumentFragment();
+    const list = el("ol", { class: "day-list" });
+    items.slice(0, show).forEach((item, i) => list.appendChild(dayItem(item, i + 1)));
+    frag.appendChild(list);
+    if (items.length > show) {
+      const more = el("button", { type: "button", class: "btn day-more", "aria-expanded": "false" });
+      const setLabel = open => {
+        more.replaceChildren(el("span", { class: "chev", "aria-hidden": "true" }, "⌄"), document.createTextNode(open ? " Show top " + show + " only" : " Open " + (items.length - show) + " more"));
+      };
+      setLabel(false);
+      more.addEventListener("click", () => {
+        const open = more.getAttribute("aria-expanded") !== "true";
+        more.setAttribute("aria-expanded", String(open));
+        list.replaceChildren();
+        (open ? items : items.slice(0, show)).forEach((item, i) => list.appendChild(dayItem(item, i + 1)));
+        setLabel(open);
+        if (!open) list.scrollIntoView({ block: "nearest" });
+      });
+      frag.appendChild(more);
+    }
+    return frag;
+  }
+
+  function renderDays() {
+    const today = new Date();
+    const start0 = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+    const dayStart = k => new Date(today.getFullYear(), today.getMonth(), today.getDate() - k).getTime();
+    const days = [];
+    for (let k = 0; k < 7; k++) {
+      const from = dayStart(k);
+      const to = k === 0 ? Infinity : dayStart(k - 1);
+      const items = state.items.filter(i => briefable(i) && i.published >= from && i.published < to).sort(byScore);
+      days.push({ k, from, items });
+    }
+    if (!days.some(d => d.items.length)) return;
+    const root = $("radar-days");
+    root.replaceChildren();
+
+    for (const d of days.slice(0, 2)) {
+      const row = el("div", { class: "brief-row" });
+      const label = el("h2", { class: "brief-label" }, d.k === 0 ? "Today" : "Yesterday");
+      const box = el("div", { class: "brief-box", id: "radar-day-" + d.k });
+      const toggle = el("button", { type: "button", class: "toggle", "aria-expanded": "true", "aria-controls": box.id }, d.items.length + " items ⌃");
+      toggle.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(open));
+        box.classList.toggle("closed", !open);
+        toggle.textContent = d.items.length + " items " + (open ? "⌃" : "⌄");
+      });
+      label.appendChild(toggle);
+      row.appendChild(label);
+      if (d.items.length) box.appendChild(dayList(d.items, DAY_SHOW[d.k]));
+      else box.appendChild(el("p", { class: "closed-note", style: "display:block;padding:10px 0" }, d.k === 0 ? "Nothing new yet today. Check yesterday below." : "Nothing on this day."));
+      box.appendChild(el("p", { class: "closed-note" }, "Hidden. Tap \u201c" + d.items.length + " items\u201d to open."));
+      row.appendChild(box);
+      root.appendChild(row);
+    }
+
+    const older = days.slice(2).filter(d => d.items.length);
+    if (older.length) {
+      const row = el("div", { class: "brief-row" });
+      row.appendChild(el("h2", { class: "brief-label" }, "Earlier this week"));
+      const wrap = el("div", { class: "earlier" });
+      for (const d of older) {
+        const det = el("details");
+        const sum = el("summary");
+        sum.appendChild(el("span", {}, dayFmt.format(new Date(d.from))));
+        sum.appendChild(el("span", { class: "mono" }, d.items.length + " items"));
+        det.appendChild(sum);
+        det.appendChild(dayList(d.items, 5));
+        wrap.appendChild(det);
+      }
+      row.appendChild(wrap);
+      root.appendChild(row);
     }
   }
 
@@ -250,7 +377,7 @@
     clearTimeout(typing);
     state.q = $("radar-q").value.trim().slice(0, 200);
     update();
-    $("radar-results").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (state.q) $("radar-search-results").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   document.querySelectorAll("#radar-range button").forEach(b => b.addEventListener("click", () => { state.hours = Number(b.dataset.hours); update(); }));
   $("radar-more").addEventListener("click", () => { state.shown += PAGE; renderResults(state.results); });
@@ -266,7 +393,9 @@
     .then(data => {
       state.data = data;
       state.items = data.items || [];
-      renderStats(data);
+      renderUpdated(data);
+      renderTop();
+      renderDays();
       renderSources(data);
       update();
       store.set("radar:lastVisit", String(Date.now()));
